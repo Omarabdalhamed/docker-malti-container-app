@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Frontend</title>
+</head>
+<body>
+  <h1>فرونت إند شغال ✅</h1>
+  <p id="msg">جارٍ تحميل الرسالة...</p>
+
+  <script>
+    fetch('http://backend:5000/api/message')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('msg').innerText = data.message;
+      })
+      .catch(err => {
+        document.getElementById('msg').innerText = 'فشل في الاتصال بالباك إند 😢';
+      });
+  </script>
+</body>
+</html>
